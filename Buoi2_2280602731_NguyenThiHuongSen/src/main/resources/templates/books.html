@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Danh sách sách</title>
+    <style>
+        table { border-collapse: collapse; }
+        th, td { border: 1px solid #000; padding: 4px 8px; }
+    </style>
+</head>
+<body>
+
+<h1>Danh sách sách</h1>
+
+<a th:href="@{/books/add}">Thêm sách mới</a>
+
+<br><br>
+
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Tiêu đề</th>
+        <th>Tác giả</th>
+        <th>Hành động</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr th:each="b : ${books}">
+        <td th:text="${b.id}"></td>
+        <td th:text="${b.title}"></td>
+        <td th:text="${b.author}"></td>
+        <td>
+            <a th:href="@{|/books/edit/${b.id}|}">Sửa</a>
+            <a th:href="@{|/books/delete/${b.id}|}"
+               onclick="return confirm('Bạn có chắc muốn xóa không?');">Xóa</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>
