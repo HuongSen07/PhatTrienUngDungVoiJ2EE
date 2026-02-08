@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{_layout}">
+<body>
+<div layout:fragment="content">
+
+    <a th:href="@{/products/create}" class="btn btn-primary mb-3">Create New Product</a>
+
+    <table class="table table-striped">
+        <thead>
+        <tr>
+            <th>#</th>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Image</th>
+            <th>Category</th>
+            <th></th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr th:each="p, st : ${products}">
+            <td th:text="${st.count}"></td>
+            <td th:text="${p.name}"></td>
+            <td th:text="${p.price}"></td>
+
+            <td>
+                <img th:if="${p.image != null and p.image != ''}"
+                     th:src="@{/images/{img}(img=${p.image})}"
+                     alt="Product Image"
+                     style="width:90px;height:70px;object-fit:cover;border-radius:6px;border:1px solid #ddd;">
+                <span th:if="${p.image == null or p.image == ''}">No image</span>
+            </td>
+
+            <td th:text="${p.category != null ? p.category.name : ''}"></td>
+
+            <td>
+                <a class="btn btn-secondary btn-sm"
+                   th:href="@{/products/edit/{id}(id=${p.id})}">Edit</a>
+                <a class="btn btn-danger btn-sm"
+                   th:href="@{/products/delete/{id}(id=${p.id})}"
+                   onclick="return confirm('Bạn chắc chắn muốn xóa?')">Delete</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+</div>
+</body>
+</html>
