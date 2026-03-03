@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Quản lý sách</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background: linear-gradient(135deg, #f7f7ff, #eef9ff); }
+        .app-header {
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            color: white; border-radius: 16px;
+        }
+        .table thead th { background: #0f172a; color: white; }
+        .book-thumb {
+            width: 58px; height: 78px; object-fit: cover; border-radius: 10px;
+            box-shadow: 0 6px 14px rgba(0,0,0,.12);
+        }
+        .empty-thumb {
+            width: 58px; height: 78px; border-radius: 10px;
+            background: repeating-linear-gradient(45deg,#e2e8f0,#e2e8f0 10px,#f8fafc 10px,#f8fafc 20px);
+            display:flex; align-items:center; justify-content:center; color:#64748b; font-size:12px;
+            border: 1px dashed #cbd5e1;
+        }
+    </style>
+</head>
+<body class="py-4">
+<div class="container">
+
+    <div class="p-4 mb-4 app-header shadow">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <div>
+                <h2 class="mb-1 fw-bold">📚 Quản lý sách</h2>
+                <div class="opacity-75">Thêm / sửa / xoá sách + upload hình ảnh</div>
+            </div>
+            <a class="btn btn-light fw-semibold" th:href="@{/books/create}">➕ Thêm sách</a>
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-0" style="border-radius: 16px;">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table align-middle table-hover">
+                    <thead>
+                    <tr>
+                        <th style="width:70px;">Ảnh</th>
+                        <th>ID</th>
+                        <th>Tiêu đề</th>
+                        <th>Tác giả</th>
+                        <th>Giá</th>
+                        <th>Số lượng</th>
+                        <th>Ngày XB</th>
+                        <th style="width:160px;">Hành động</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="b : ${books}">
+                        <td>
+                            <img th:if="${b.imageName != null and !#strings.isEmpty(b.imageName)}"
+                                 th:src="@{/uploads/{img}(img=${b.imageName})}" class="book-thumb" alt="book">
+                            <div th:if="${b.imageName == null or #strings.isEmpty(b.imageName)}" class="empty-thumb">
+                                No Image
+                            </div>
+                        </td>
+                        <td th:text="${b.id}"></td>
+                        <td class="fw-semibold" th:text="${b.title}"></td>
+                        <td th:text="${b.author}"></td>
+                        <td th:text="${#numbers.formatInteger(b.price, 0, 'POINT')} + ' đ'"></td>                        <td th:text="${b.quantity}"></td>
+                        <td th:text="${b.publishDate != null ? #temporals.format(b.publishDate, 'dd/MM/yyyy') : ''}"></td>                        <td>
+                            <a class="btn btn-sm btn-outline-primary"
+                               th:href="@{/books/edit/{id}(id=${b.id})}">Sửa</a>
+                            <a class="btn btn-sm btn-outline-danger"
+                               th:href="@{/books/delete/{id}(id=${b.id})}"
+                               onclick="return confirm('Xoá sách này nha?')">Xoá</a>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(books)}">
+                        <td colspan="8" class="text-center text-muted py-4">
+                            Chưa có dữ liệu. Bấm <b>Thêm sách</b> để tạo cuốn đầu tiên 😉
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</div>
+</body>
+</html>
