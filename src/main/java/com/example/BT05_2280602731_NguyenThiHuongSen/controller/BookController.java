@@ -6,7 +6,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
-
+import org.springframework.security.access.prepost.PreAuthorize;
 import java.io.IOException;
 import java.nio.file.*;
 import java.util.UUID;
@@ -27,13 +27,13 @@ public class BookController {
         model.addAttribute("books", bookService.findAll());
         return "books/list";
     }
-
+    @PreAuthorize("hasRole('ADMIN')")
     @GetMapping("/create")
     public String createForm(Model model) {
         model.addAttribute("book", new Book());
         return "books/form";
     }
-
+    @PreAuthorize("hasRole('ADMIN')")
     @PostMapping("/create")
     public String create(@ModelAttribute Book book,
                          @RequestParam("imageFile") MultipartFile imageFile) throws IOException {
@@ -42,7 +42,7 @@ public class BookController {
         bookService.save(book);
         return "redirect:/books";
     }
-
+    @PreAuthorize("hasRole('ADMIN')")
     @GetMapping("/edit/{id}")
     public String editForm(@PathVariable Long id, Model model) {
         Book book = bookService.findById(id);
@@ -50,7 +50,7 @@ public class BookController {
         model.addAttribute("book", book);
         return "books/form";
     }
-
+    @PreAuthorize("hasRole('ADMIN')")
     @PostMapping("/edit")
     public String edit(@ModelAttribute Book book,
                        @RequestParam("imageFile") MultipartFile imageFile) throws IOException {
@@ -62,7 +62,7 @@ public class BookController {
         bookService.save(book);
         return "redirect:/books";
     }
-
+    @PreAuthorize("hasRole('ADMIN')")
     @GetMapping("/delete/{id}")
     public String delete(@PathVariable Long id) throws IOException {
         Book old = bookService.findById(id);
