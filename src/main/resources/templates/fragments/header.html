@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="header(keyword)">
+    <header class="topbar">
+        <div class="topbar-inner">
+            <div class="brand">
+                <a th:href="@{/home}">CourseHub</a>
+            </div>
+
+            <nav class="nav-links">
+                <a th:href="@{/home}">Trang chủ</a>
+                <a th:href="@{/my-courses}">Học phần của tôi</a>
+                <a th:href="@{/admin/courses}">Quản lý</a>
+            </nav>
+
+            <form class="search-form" th:action="@{/home}" method="get">
+                <input type="text" name="keyword" placeholder="Tìm học phần..." th:value="${keyword}">
+                <button type="submit">Tìm</button>
+            </form>
+
+            <form th:action="@{/logout}" method="post" class="logout-form">
+                <button type="submit" class="logout-btn">Đăng xuất</button>
+            </form>
+        </div>
+    </header>
+</div>
+</body>
+</html>

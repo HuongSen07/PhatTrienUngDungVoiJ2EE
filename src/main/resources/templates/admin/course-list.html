@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Quản lý học phần</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="fragments/header :: header('')"></div>
+
+<div class="container">
+    <div class="table-card">
+        <div class="table-header">
+            <h1 class="page-title" style="margin:0;">Quản lý học phần</h1>
+            <a th:href="@{/admin/courses/create}" class="primary-btn">+ Thêm học phần</a>
+        </div>
+
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Tên môn</th>
+                <th>Tín chỉ</th>
+                <th>Giảng viên</th>
+                <th>Danh mục</th>
+                <th>Hành động</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="course : ${courses}">
+                <td th:text="${course.id}"></td>
+                <td th:text="${course.name}"></td>
+                <td th:text="${course.credits}"></td>
+                <td th:text="${course.lecturer}"></td>
+                <td th:text="${course.category != null ? course.category.name : 'Chưa có'}"></td>
+                <td>
+                    <div class="inline-actions">
+                        <a th:href="@{'/admin/courses/edit/' + ${course.id}}" class="secondary-btn">Sửa</a>
+                        <a th:href="@{'/admin/courses/delete/' + ${course.id}}"
+                           onclick="return confirm('Bạn có chắc muốn xóa?')"
+                           class="danger-btn">
+                            Xóa
+                        </a>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Trang chủ</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="fragments/header :: header(${keyword})"></div>
+
+<div class="container">
+    <h1 class="page-title">Danh sách học phần</h1>
+
+    <div th:if="${success}" th:text="${success}" class="alert alert-success"></div>
+    <div th:if="${error}" th:text="${error}" class="alert alert-error"></div>
+
+    <div class="card-grid">
+        <div th:each="course : ${coursePage.content}" class="course-card">
+            <img th:src="${course.image}" alt="Course image">
+            <div class="course-card-body">
+                <h3 th:text="${course.name}"></h3>
+
+                <div class="course-meta">
+                    <div><b>Tín chỉ:</b> <span th:text="${course.credits}"></span></div>
+                    <div><b>Giảng viên:</b> <span th:text="${course.lecturer}"></span></div>
+                    <div><b>Danh mục:</b> <span th:text="${course.category != null ? course.category.name : 'Chưa có'}"></span></div>
+                </div>
+
+                <div class="course-actions">
+                    <form th:action="@{'/enroll/' + ${course.id}}" method="post">
+                        <button type="submit" class="primary-btn">Đăng ký học phần</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="pagination">
+        <a th:if="${coursePage.hasPrevious()}"
+           th:href="@{/home(page=${coursePage.number - 1}, keyword=${keyword})}">
+            Trang trước
+        </a>
+
+        <span th:text="${coursePage.number + 1} + ' / ' + ${coursePage.totalPages}"></span>
+
+        <a th:if="${coursePage.hasNext()}"
+           th:href="@{/home(page=${coursePage.number + 1}, keyword=${keyword})}">
+            Trang sau
+        </a>
+    </div>
+</div>
+</body>
+</html>
