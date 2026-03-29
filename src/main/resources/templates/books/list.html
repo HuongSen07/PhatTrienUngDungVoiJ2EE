@@ -7,91 +7,413 @@
     <title>Quản lý sách</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
-        body { background: linear-gradient(135deg, #f7f7ff, #eef9ff); }
-        .app-header {
-            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
-            color: white; border-radius: 16px;
+        :root {
+            --primary-1: #2563eb;
+            --primary-2: #7c3aed;
+            --bg: #f4f7fb;
+            --text: #0f172a;
+            --muted: #64748b;
+            --card-radius: 22px;
         }
-        .table thead th { background: #0f172a; color: white; }
-        .book-thumb {
-            width: 58px; height: 78px; object-fit: cover; border-radius: 10px;
-            box-shadow: 0 6px 14px rgba(0,0,0,.12);
+
+        body {
+            background: linear-gradient(180deg, #eef4ff 0%, #f8fbff 35%, #f4f7fb 100%);
+            color: var(--text);
+            min-height: 100vh;
         }
-        .empty-thumb {
-            width: 58px; height: 78px; border-radius: 10px;
-            background: repeating-linear-gradient(45deg,#e2e8f0,#e2e8f0 10px,#f8fafc 10px,#f8fafc 20px);
-            display:flex; align-items:center; justify-content:center; color:#64748b; font-size:12px;
-            border: 1px dashed #cbd5e1;
+
+        .hero-header {
+            width: 100%;
+            background: linear-gradient(135deg, #2563eb 0%, #4f46e5 45%, #7c3aed 100%);
+            color: white;
+            padding: 32px 0;
+            box-shadow: 0 14px 40px rgba(37, 99, 235, 0.20);
+        }
+
+        .hero-title {
+            font-size: 48px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 8px;
+        }
+
+        .hero-subtitle {
+            font-size: 18px;
+            opacity: 0.9;
+            margin-bottom: 0;
+        }
+
+        .glass-badge {
+            background: rgba(255, 255, 255, 0.18);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(6px);
+            border-radius: 999px;
+            padding: 10px 16px;
+            font-weight: 600;
+        }
+
+        .toolbar-btn {
+            border-radius: 14px;
+            font-weight: 700;
+            padding: 11px 18px;
+        }
+
+        .section-wrap {
+            margin-top: -24px;
+        }
+
+        .toolbar-card,
+        .books-card {
+            border: none;
+            border-radius: var(--card-radius);
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.07);
+        }
+
+        .search-box {
+            border-radius: 14px;
+            min-height: 48px;
+        }
+
+        .stat-pill {
+            background: #eff6ff;
+            color: #1d4ed8;
+            font-weight: 700;
+            border-radius: 999px;
+            padding: 10px 14px;
+            display: inline-block;
+        }
+
+        .book-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 22px;
+        }
+
+        .book-item {
+            background: #fff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+            transition: all 0.25s ease;
+            border: 1px solid #eef2f7;
+            height: 100%;
+        }
+
+        .book-item:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 18px 34px rgba(37, 99, 235, 0.14);
+        }
+
+        .book-cover-wrap {
+            background: linear-gradient(180deg, #eef4ff, #f8fbff);
+            height: 260px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .book-cover {
+            width: 170px;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 16px;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
+            background: white;
+        }
+
+        .empty-cover {
+            width: 170px;
+            height: 220px;
+            border-radius: 16px;
+            border: 2px dashed #cbd5e1;
+            background: repeating-linear-gradient(
+                    45deg,
+                    #e2e8f0,
+                    #e2e8f0 12px,
+                    #f8fafc 12px,
+                    #f8fafc 24px
+            );
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #64748b;
+            font-weight: 600;
+            text-align: center;
+            padding: 12px;
+        }
+
+        .book-body {
+            padding: 18px 18px 16px;
+        }
+
+        .book-title {
+            font-size: 20px;
+            font-weight: 800;
+            margin-bottom: 8px;
+            line-height: 1.35;
+            min-height: 54px;
+        }
+
+        .book-author {
+            color: var(--muted);
+            font-weight: 600;
+            margin-bottom: 14px;
+        }
+
+        .book-meta {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .meta-box {
+            background: #f8fafc;
+            border-radius: 14px;
+            padding: 10px 12px;
+        }
+
+        .meta-label {
+            display: block;
+            font-size: 12px;
+            color: #64748b;
+            margin-bottom: 2px;
+        }
+
+        .meta-value {
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .price-text {
+            font-size: 22px;
+            font-weight: 800;
+            color: #dc2626;
+            margin-bottom: 14px;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .card-actions .btn {
+            flex: 1;
+            border-radius: 12px;
+            font-weight: 700;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #64748b;
+        }
+
+        .pagination .page-link {
+            border-radius: 12px;
+            margin: 0 4px;
+            font-weight: 600;
+        }
+
+        @media (max-width: 992px) {
+            .hero-title {
+                font-size: 38px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-title {
+                font-size: 30px;
+            }
+
+            .book-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .book-cover-wrap {
+                height: 220px;
+            }
+
+            .book-cover,
+            .empty-cover {
+                width: 145px;
+                height: 190px;
+            }
         }
     </style>
 </head>
-<div class="mt-2">
-    <span class="badge bg-light text-dark me-2">
-        Xin chào, <span sec:authentication="name"></span>
-    </span>
-    <form th:action="@{/logout}" method="post" style="display:inline;">
-        <button type="submit" class="btn btn-sm btn-warning">Đăng xuất</button>
-    </form>
-</div>
-<body class="py-4">
-<div class="container">
+<body>
 
-    <div class="p-4 mb-4 app-header shadow">
-        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+<!-- HEADER FULL MÀN HÌNH -->
+<header class="hero-header">
+    <div class="container-fluid px-4 px-lg-5">
+        <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-4">
             <div>
-                <h2 class="mb-1 fw-bold">📚 Quản lý sách</h2>
+                <div class="hero-title">📚 Quản lý sách</div>
+                <p class="hero-subtitle">Giao diện quản lý và trưng bày sách hiện đại, trực quan và chuyên nghiệp</p>
             </div>
-            <a class="btn btn-light fw-semibold" th:href="@{/books/create}">➕ Thêm sách</a>        </div>
-    </div>
 
-    <div class="card shadow-sm border-0" style="border-radius: 16px;">
-        <div class="card-body">
-            <div class="table-responsive">
-                <table class="table align-middle table-hover">
-                    <thead>
-                    <tr>
-                        <th style="width:70px;">Ảnh</th>
-                        <th>ID</th>
-                        <th>Tiêu đề</th>
-                        <th>Tác giả</th>
-                        <th>Giá</th>
-                        <th>Số lượng</th>
-                        <th>Ngày XB</th>
-                        <th style="width:160px;">Hành động</th>
-                    </tr>
-                    </thead>
-                    <tbody>
-                    <tr th:each="b : ${books}">
-                        <td>
-                            <img th:if="${b.imageName != null and !#strings.isEmpty(b.imageName)}"
-                                 th:src="@{/uploads/{img}(img=${b.imageName})}" class="book-thumb" alt="book">
-                            <div th:if="${b.imageName == null or #strings.isEmpty(b.imageName)}" class="empty-thumb">
-                                No Image
-                            </div>
-                        </td>
-                        <td th:text="${b.id}"></td>
-                        <td class="fw-semibold" th:text="${b.title}"></td>
-                        <td th:text="${b.author}"></td>
-                        <td th:text="${#numbers.formatInteger(b.price, 0, 'POINT')} + ' đ'"></td>                        <td th:text="${b.quantity}"></td>
-                        <td th:text="${b.publishDate != null ? #temporals.format(b.publishDate, 'dd/MM/yyyy') : ''}"></td>                        <td>
-                        <a class="btn btn-sm btn-outline-primary"
-                           th:href="@{/books/edit/{id}(id=${b.id})}">Sửa</a>
-                        <a class="btn btn-sm btn-outline-danger"
-                           th:href="@{/books/delete/{id}(id=${b.id})}"
-                           onclick="return confirm('Xoá sách này nha?')">Xoá</a>
-                        </td>
-                    </tr>
-                    <tr th:if="${#lists.isEmpty(books)}">
-                        <td colspan="8" class="text-center text-muted py-4">
-                            Chưa có dữ liệu. Bấm <b>Thêm sách</b> để tạo cuốn đầu tiên 😉
-                        </td>
-                    </tr>
-                    </tbody>
-                </table>
+            <div class="d-flex flex-wrap align-items-center gap-2 justify-content-lg-end">
+                <span class="glass-badge" sec:authorize="isAuthenticated()">
+                    Xin chào, <span sec:authentication="name"></span>
+                </span>
+
+                <a th:href="@{/books/create}"
+                   class="btn btn-light toolbar-btn"
+                   sec:authorize="hasRole('ADMIN')">
+                    ➕ Thêm sách
+                </a>
+
+                <a th:href="@{/login}"
+                   class="btn btn-outline-light toolbar-btn"
+                   sec:authorize="isAnonymous()">
+                    Login
+                </a>
+
+                <form th:action="@{/logout}" method="post" class="d-inline"
+                      sec:authorize="isAuthenticated()">
+                    <button type="submit" class="btn btn-warning toolbar-btn">
+                        Logout
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</header>
+
+<div class="container-fluid px-4 px-lg-5 section-wrap">
+
+    <!-- THANH CÔNG CỤ -->
+    <div class="card toolbar-card mb-4">
+        <div class="card-body p-4">
+            <div class="row g-3 align-items-center">
+                <div class="col-lg-7">
+                    <form th:action="@{/books}" method="get" class="d-flex flex-column flex-md-row gap-2">
+                        <input type="text"
+                               name="keyword"
+                               class="form-control search-box"
+                               placeholder="Nhập tên sách để tìm kiếm..."
+                               th:value="${keyword}">
+                        <button type="submit" class="btn btn-primary toolbar-btn">Tìm kiếm</button>
+                        <a th:href="@{/books}" class="btn btn-outline-secondary toolbar-btn">Làm mới</a>
+                    </form>
+                </div>
+
+                <div class="col-lg-5 text-lg-end">
+                    <span class="stat-pill me-2">
+                        Trang: <span th:text="${currentPage + 1}"></span> /
+                        <span th:text="${totalPages == 0 ? 1 : totalPages}"></span>
+                    </span>
+                    <span class="stat-pill">
+                        Tổng sách: <span th:text="${bookPage.totalElements}"></span>
+                    </span>
+                </div>
             </div>
         </div>
     </div>
 
+    <!-- DANH SÁCH SÁCH DẠNG Ô -->
+    <div class="card books-card">
+        <div class="card-body p-4 p-lg-4">
+
+            <div th:if="${!#lists.isEmpty(books)}" class="book-grid">
+                <div class="book-item" th:each="b : ${books}">
+                    <div class="book-cover-wrap">
+                        <img th:if="${b.imageName != null and !#strings.isEmpty(b.imageName)}"
+                             th:src="@{/uploads/{img}(img=${b.imageName})}"
+                             class="book-cover"
+                             alt="book">
+
+                        <div th:if="${b.imageName == null or #strings.isEmpty(b.imageName)}"
+                             class="empty-cover">
+                            Không có ảnh
+                        </div>
+                    </div>
+
+                    <div class="book-body">
+                        <div class="book-title" th:text="${b.title}"></div>
+                        <div class="book-author" th:text="${b.author}"></div>
+
+                        <div class="price-text" th:text="${#numbers.formatDecimal(b.price, 0, 'POINT', 0, 'COMMA')} + ' đ'"></div>
+
+                        <div class="book-meta">
+                            <div class="meta-box">
+                                <span class="meta-label">Số lượng</span>
+                                <span class="meta-value" th:text="${b.quantity}"></span>
+                            </div>
+                            <div class="meta-box">
+                                <span class="meta-label">Ngày XB</span>
+                                <span class="meta-value"
+                                      th:text="${b.publishDate != null ? #temporals.format(b.publishDate, 'dd/MM/yyyy') : ''}"></span>
+                            </div>
+                        </div>
+
+                        <div class="meta-box mb-3">
+                            <span class="meta-label">Mã sách</span>
+                            <span class="meta-value" th:text="${b.id}"></span>
+                        </div>
+
+                        <div class="card-actions" sec:authorize="hasRole('ADMIN')">
+                            <a class="btn btn-outline-primary"
+                               th:href="@{/books/edit/{id}(id=${b.id})}">
+                                Sửa
+                            </a>
+                            <a class="btn btn-outline-danger"
+                               th:href="@{/books/delete/{id}(id=${b.id})}"
+                               onclick="return confirm('Xóa sách này?')">
+                                Xóa
+                            </a>
+                        </div>
+
+                        <div sec:authorize="!hasRole('ADMIN')" class="text-muted fw-semibold">
+                            Chỉ xem thông tin
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div th:if="${#lists.isEmpty(books)}" class="empty-state">
+                <h4 class="fw-bold mb-2">Không có dữ liệu phù hợp</h4>
+                <p class="mb-0">Bạn hãy thử tìm kiếm từ khóa khác hoặc thêm sách mới.</p>
+            </div>
+
+            <!-- PHÂN TRANG -->
+            <div class="d-flex justify-content-between align-items-center mt-4 flex-wrap gap-2"
+                 th:if="${totalPages > 0}">
+                <div class="text-muted">
+                    Đang ở trang <b th:text="${currentPage + 1}"></b> / <b th:text="${totalPages}"></b>
+                </div>
+
+                <nav>
+                    <ul class="pagination mb-0">
+                        <li class="page-item" th:classappend="${bookPage.first} ? 'disabled'">
+                            <a class="page-link"
+                               th:href="@{/books(page=${currentPage - 1}, keyword=${keyword})}">
+                                Previous
+                            </a>
+                        </li>
+
+                        <li class="page-item disabled">
+                            <span class="page-link">
+                                <span th:text="${currentPage + 1}"></span> / <span th:text="${totalPages}"></span>
+                            </span>
+                        </li>
+
+                        <li class="page-item" th:classappend="${bookPage.last} ? 'disabled'">
+                            <a class="page-link"
+                               th:href="@{/books(page=${currentPage + 1}, keyword=${keyword})}">
+                                Next
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+
+        </div>
+    </div>
 </div>
+
 </body>
 </html>
